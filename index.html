@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRADE WITH MUNAF | Official Community</title>
+
+<!-- Non-blocking Font Awesome Icons Load -->
+<link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
+
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #eafff2;
+  background: #04140D;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before, body::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(130px);
+  z-index: 0;
+  pointer-events: none;
+}
+body::before {
+  width: 300px;
+  height: 300px;
+  background: #D4AF37;
+  top: -5%;
+  right: -5%;
+  opacity: 0.18;
+}
+body::after {
+  width: 300px;
+  height: 300px;
+  background: #0B6E4F;
+  bottom: -5%;
+  left: -5%;
+  opacity: 0.25;
+}
+
+.wrapper {
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  z-index: 1;
+}
+
+.card {
+  background: rgba(9, 38, 26, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Hero banner header with overlapping profile */
+.hero {
+  position: relative;
+  height: 92px;
+  background: linear-gradient(120deg, #0B6E4F 0%, #073d2b 100%);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(45deg, rgba(212,175,55,0.08) 0px, rgba(212,175,55,0.08) 2px, transparent 2px, transparent 14px);
+}
+
+.profile-wrap {
+  position: relative;
+  margin-top: -46px;
+  display: flex;
+  justify-content: center;
+}
+.profile-container {
+  position: relative;
+  width: 92px;
+  height: 92px;
+}
+.profile-container::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #D4AF37, #0B6E4F);
+}
+.profile {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #04140D;
+  background: #0F3D2A;
+}
+
+.content {
+  padding: 10px 24px 28px;
+  text-align: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 13px;
+  border-radius: 50px;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  color: #D4AF37;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin: 12px 0 10px;
+}
+.badge i { color: #4ade80; font-size: 11px; }
+
+h1 {
+  font-size: 21px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.3px;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #9fd9bd;
+  margin-bottom: 20px;
+}
+
+/* CTA button placed high, right under intro */
+.cta-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #D4AF37 0%, #0B6E4F 100%);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: 0.3px;
+  box-shadow: 0 10px 25px rgba(212, 175, 55, 0.25);
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s ease;
+  cursor: pointer;
+}
+.cta-btn:active { transform: scale(0.98); }
+
+/* Stats as horizontal pill row instead of grid */
+.stats-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.stat-pill {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  padding: 10px 4px;
+  border-radius: 12px;
+  text-align: center;
+}
+.stat-pill strong {
+  display: block;
+  color: #D4AF37;
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+.stat-pill span {
+  font-size: 10px;
+  color: #9fd9bd;
+}
+
+/* Features as 2x2 icon grid instead of vertical list */
+.features-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.feature-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(212, 175, 55, 0.1);
+  border-radius: 14px;
+  padding: 14px 10px;
+  text-align: center;
+}
+.feature-card .feature-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  margin: 0 auto 8px;
+}
+.feature-card span {
+  font-size: 11.5px;
+  color: #eafff2;
+  line-height: 1.35;
+  display: block;
+}
+
+.timer-text {
+  font-size: 12px;
+  color: #6fae8e;
+}
+.timer-text span {
+  color: #D4AF37;
+  font-weight: 700;
+}
+
+.disclaimer {
+  margin-top: 18px;
+  font-size: 10.5px;
+  line-height: 1.6;
+  color: #4d7a63;
+  text-align: center;
+  padding: 0 6px;
+}
+
+@media (max-width: 480px) {
+  .content { padding: 10px 18px 24px; }
+  h1 { font-size: 19px; }
+  .cta-btn { font-size: 13px; padding: 14px; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1680624742992625');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1680624742992625&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+<div class="wrapper">
+  <div class="card">
+
+    <!-- Hero banner -->
+    <div class="hero"></div>
+
+    <!-- Overlapping profile -->
+    <div class="profile-wrap">
+      <div class="profile-container">
+        <img src="munaf.jpg" class="profile" alt="Profile Image" width="92" height="92" decoding="async" fetchpriority="high">
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="badge">
+        <i class="fas fa-check-circle"></i> ధృవీకరించబడిన Trading Community
+      </div>
+
+      <h1>TRADE WITH MUNAF</h1>
+      <p class="subtitle">స్టాక్ మార్కెట్ &amp; Financial Trading Education</p>
+
+      <!-- Button placed near top this time -->
+      <a class="cta-btn" id="telegramBtn" href="https://t.me/+Un4yDjGV43phZmNl" rel="noopener noreferrer">
+        <i class="fab fa-telegram-plane" style="font-size:17px;"></i> JOIN FREE COMMUNITY <i class="fas fa-arrow-right" style="font-size:11px;"></i>
+      </a>
+
+      <!-- Stats as pill row -->
+      <div class="stats-row">
+        <div class="stat-pill">
+          <strong>100%</strong>
+          <span>ప్రారంభకులకు</span>
+        </div>
+        <div class="stat-pill">
+          <strong>ప్రతిరోజు</strong>
+          <span>Updates</span>
+        </div>
+        <div class="stat-pill">
+          <strong>ఉచితం</strong>
+          <span>Access</span>
+        </div>
+      </div>
+
+      <!-- Features as 2x2 grid -->
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(34,197,94,0.15); color:#4ade80;"><i class="fas fa-chart-line"></i></div>
+          <span>ప్రతిరోజు Market Updates</span>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(212,175,55,0.15); color:#D4AF37;"><i class="fas fa-book-open"></i></div>
+          <span>ఉచిత Educational Content</span>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(251,113,133,0.15); color:#fb7185;"><i class="fas fa-bullseye"></i></div>
+          <span>ప్రారంభకులకు సులభ వివరణ</span>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:rgba(96,165,250,0.15); color:#60a5fa;"><i class="fas fa-users"></i></div>
+          <span>పూర్తి Community Support</span>
+        </div>
+      </div>
+
+      <!-- Timer -->
+      <div class="timer-text">
+        ⏳ ఆటోమేటిక్‌గా Redirect అవుతుంది <span id="count">30</span>s లో...
+      </div>
+    </div>
+  </div>
+
+  <!-- Disclaimer -->
+  <div class="disclaimer">
+    <strong>Disclaimer:</strong> ఈ platform కేవలం educational మరియు informational objectives కోసం మాత్రమే. మేము ఏ విధమైన financial advice అందించము. ఏదైనా నిర్ణయం తీసుకునే ముందు దయచేసి మీ research చేసుకోండి.
+  </div>
+</div>
+
+<script>
+(function() {
+  const telegramLink = "https://t.me/+Un4yDjGV43phZmNl";
+  let time = 30;
+  const counter = document.getElementById("count");
+  const telegramBtn = document.getElementById("telegramBtn");
+
+  telegramBtn.addEventListener("click", function(e) {
+    e.preventDefault();
+    if (window.fbq) {
+      fbq('track', 'Subscribe', { content_name: 'Telegram Community', button_click: true }, { eventID: 'telegram_subscribe_' + Date.now() });
+    }
+    setTimeout(() => {
+      window.location.href = telegramLink;
+    }, 200);
+  });
+
+  const countdown = setInterval(() => {
+    time--;
+    counter.textContent = time;
+    if (time <= 0) {
+      clearInterval(countdown);
+      window.location.href = telegramLink;
+    }
+  }, 1000);
+})();
+</script>
+
+</body>
+</html>
